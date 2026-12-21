@@ -57,13 +57,13 @@ from an installable skill:
 
 ```sh
 git clone https://github.com/awdemos/adversarial-review.git
-cp -r adversarial-review/skill/adversarial-review ~/.claude/skills/   # or ~/.kimi-code/skills/, etc.
+cp -r adversarial-review/skills/adversarial-review ~/.claude/skills/   # or ~/.kimi-code/skills/, etc.
 ```
 
 Then just say **"run an adversarial review"** in any project. The skill finds
 your repo's `ADVERSARIAL_REVIEW.md` and follows it; without one, it falls
 back to the bundled v1.1 default protocol, which spawns R and C by default
-([skill/adversarial-review/SKILL.md](./skill/adversarial-review/SKILL.md)).
+([skills/adversarial-review/SKILL.md](./skills/adversarial-review/SKILL.md)).
 
 ## For AI agents installing this standard
 
