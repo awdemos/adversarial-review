@@ -1,0 +1,10 @@
+name = "adversarial-review-notify"
+main = "src/index.ts"
+compatibility_date = "2026-06-18"
+account_id = "1b234c4560343c9afc973e9701ca4f94"
+
+# Dedicated KV namespace for ADVERSARIAL_REVIEW.md signups.
+# Deliberately separate from vibecodingagency-newsletter's NEWSLETTER_KV.
+[[kv_namespaces]]
+binding = "NOTIFY_KV"
+id = "fded74267a3e45fd982e1f4943e78a0b"

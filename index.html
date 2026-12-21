@@ -316,6 +316,66 @@
     margin-block: var(--space-6) var(--space-7);
   }
 
+  /* ---------- newsletter / GDPR ---------- */
+
+  .signup-card {
+    max-width: 46rem;
+    margin-inline: auto;
+    padding: clamp(var(--space-5), 4vw, var(--space-7));
+    border: 1px solid var(--border);
+    border-radius: var(--radius-l);
+    background:
+      radial-gradient(40rem 18rem at 50% -8rem, rgba(255, 92, 56, .08), transparent 70%),
+      var(--surface);
+    text-align: center;
+  }
+  .signup-card h2 { font-size: clamp(1.4rem, 1.1rem + 1.2vw, 2rem); margin-block-end: var(--space-3); }
+  .signup-card .lede { margin-inline: auto; margin-block-end: var(--space-5); color: var(--muted); }
+  .signup-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    justify-content: center;
+    margin-block-end: var(--space-4);
+  }
+  .signup-form input[type="email"] {
+    flex: 1 1 16rem;
+    max-width: 22rem;
+    padding: .65rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-m);
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: .95rem;
+  }
+  .signup-form input[type="email"]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .signup-form button {
+    padding: .65rem 1.4rem;
+    border: 1px solid var(--accent);
+    border-radius: var(--radius-m);
+    background: var(--accent);
+    color: #14060a;
+    font-family: var(--font-sans);
+    font-size: .95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .15s ease;
+  }
+  .signup-form button:hover { background: var(--accent-soft); border-color: var(--accent-soft); }
+  .signup-form button:disabled { opacity: .6; cursor: wait; }
+  .signup-status { min-height: 1.5em; margin: 0 auto; font-size: .9rem; color: var(--muted); }
+  .signup-status.ok { color: var(--accent-soft); }
+  .signup-status.err { color: #ff8f7a; }
+  .gdpr-note {
+    margin: var(--space-4) auto 0;
+    max-width: 40rem;
+    font-size: .8rem;
+    line-height: 1.55;
+    color: var(--faint);
+  }
+  .gdpr-note a { color: var(--muted); }
+
   .btn {
     display: inline-flex;
     align-items: center;
@@ -729,6 +789,7 @@
       <a href="#standard">The standard</a>
       <a href="#governance">Governance</a>
       <a href="#research">Research</a>
+      <a href="#follow">Get notified</a>
       <a class="nav-cta" href="https://github.com/awdemos/adversarial-review">
         <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
         GitHub
@@ -1111,6 +1172,33 @@
     <a href="https://github.com/awdemos/adversarial-review/blob/main/docs/adversarial-review-2026-11-24.md">docs/adversarial-review-2026-11-24.md</a>.</p>
   </section>
 
+  <!-- ===================== follow the standard ===================== -->
+
+  <section class="section" id="follow">
+    <div class="signup-card">
+      <span class="kicker">Follow the standard</span>
+      <h2>Be emailed when ADVERSARIAL_REVIEW.md moves</h2>
+      <p class="lede">New releases, governance changes, and calls for reviewers.
+      Nothing else, ever. One email per update, unsubscribe in one click.</p>
+      <form class="signup-form" id="signup-form" novalidate>
+        <label class="skip" for="signup-email">Email address</label>
+        <input id="signup-email" type="email" name="email" placeholder="you@example.com"
+               autocomplete="email" required>
+        <button type="submit" id="signup-btn">Notify me</button>
+      </form>
+      <p class="signup-status" id="signup-status" role="status" aria-live="polite"></p>
+      <p class="gdpr-note">
+        We store your email address (and nothing else) with Cloudflare to send you
+        updates about this standard. Legal basis: your consent (GDPR Art. 6(1)(a)),
+        given by submitting this form. No cookies, no analytics, no tracking, no
+        third parties, no sharing. You can withdraw consent and request deletion at
+        any time via the one-click unsubscribe link in every email or by writing to
+        <a href="mailto:hello@adversarial-review.com">hello@adversarial-review.com</a>.
+        This site sets no cookies and stores no local tracking data.
+      </p>
+    </div>
+  </section>
+
 </main>
 
 <footer class="footer">
@@ -1123,6 +1211,46 @@
 </footer>
 
 <script>
+/* Signup form: POSTs to the adversarial-review-notify worker. No cookies,
+   no storage; the response message is rendered verbatim from the worker's
+   fixed string set, and anything else falls back to a generic error. */
+(() => {
+  const form = document.getElementById('signup-form');
+  const btn = document.getElementById('signup-btn');
+  const status = document.getElementById('signup-status');
+  if (!form || !btn || !status) return;
+  const ENDPOINT = 'https://adversarial-review-notify.aicareerpathllc.workers.dev/';
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const input = form.querySelector('input[name="email"]');
+    const email = (input.value || '').trim();
+    if (!email) return;
+    btn.disabled = true;
+    status.textContent = 'Submitting…';
+    status.className = 'signup-status';
+    try {
+      const res = await fetch(ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, source: 'adversarial-review.com' }),
+      });
+      const data = await res.json().catch(() => ({}));
+      const ok = res.ok && data.success === true;
+      const msg = typeof data.message === 'string' ? data.message
+        : typeof data.error === 'string' ? data.error
+        : ok ? 'Done.' : 'Something went wrong.';
+      status.textContent = msg;
+      status.className = 'signup-status ' + (ok ? 'ok' : 'err');
+      if (ok) input.value = '';
+    } catch {
+      status.textContent = 'Network error. Please try again.';
+      status.className = 'signup-status err';
+    } finally {
+      btn.disabled = false;
+    }
+  });
+})();
+
 /* Equalize card heights within the .steps and .args grids once they have
    2+ columns; single-column stacks keep natural heights. Wrapped grid rows
    can't be equalized in CSS alone, so measure the tallest card and apply it
