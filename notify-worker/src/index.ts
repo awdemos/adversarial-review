@@ -15,7 +15,7 @@ export interface Env {
   RESEND_API_KEY?: string;
 }
 
-const SENDER_EMAIL = "Andrew White <hello@vibecodingagency.com>";
+const SENDER_EMAIL = "Andrew White <hello@adversarial-review.com>";
 const WELCOME_SUBJECT = "You're on the list — ADVERSARIAL_REVIEW.md";
 const WELCOME_TEXT = `Hi,
 
@@ -126,7 +126,7 @@ async function sendWelcomeEmail(email: string, secret: string): Promise<void> {
       text: WELCOME_TEXT.replace("YOUR_EMAIL", encodeURIComponent(email)),
       html: WELCOME_HTML.replace("YOUR_EMAIL", encodeURIComponent(email)),
       headers: {
-        "List-Unsubscribe": `<mailto:hello@vibecodingagency.com?subject=unsubscribe>, <https://adversarial-review.com/unsubscribe?email=${encodeURIComponent(email)}>`,
+        "List-Unsubscribe": `<mailto:hello@adversarial-review.com?subject=unsubscribe>, <https://adversarial-review.com/unsubscribe?email=${encodeURIComponent(email)}>`,
         "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
       },
     }),
