@@ -21,7 +21,7 @@ scratch. An arbitrator — normally the human NCO — resolves what remains
 unsettled. Self-review is not review, and agreement between agents is not
 evidence.
 
-Drop this file in a repository root (alongside `AGENTS.md` / `CLAUDE.md`).
+Drop this file in a repository root (alongside `AGENTS.md` / `ASSISTANT.md`).
 Agents that support the convention pick it up automatically. Modify only the
 `## Repo-specific rules` section for your project; the protocol, lenses, and
 review loop below are the portable standard and must not be weakened (you may
