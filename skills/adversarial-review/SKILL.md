@@ -1,6 +1,18 @@
 ---
 name: adversarial-review
 description: Use when the user asks for an adversarial review, security review, deep review, or red-team pass over code, a diff, or a PR; when work is about to be called done or merged and might be rubber-stamped; or when the repo contains an ADVERSARIAL_REVIEW.md file declaring this standard. Runs the default reviewer–challenger loop.
+version: 1.1.0
+author: Andrew White (@awdemos), Hermes Agent
+license: MIT
+platforms: [linux, macos, windows]
+metadata:
+  hermes:
+    tags: [review, security, red-team, verification, adversarial]
+    category: security
+    related_skills: [requesting-code-review, sdlc-review]
+    upstream:
+      repo: awdemos/adversarial-review
+      path: skills/adversarial-review
 ---
 
 # Adversarial Review
