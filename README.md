@@ -1,6 +1,6 @@
 # adversarial-review.com
 
-This repo holds `ADVERSARIAL_REVIEW.md`, a file you copy into the root of your own repository so that coding agents follow one agreed protocol for adversarial code review. It is a repo-declared convention in the same spirit as `AGENTS.md` and `CLAUDE.md`. The protocol asks for findings backed by reproducible evidence, severity ratings that match the evidence, a verdict per review lens (a lens is one focused pass, such as security or correctness), and a default loop where a reviewer (R) does a pass, a challenger (C) disputes it, and the two reconcile before anything is called done.
+This repo holds `ADVERSARIAL_REVIEW.md`, a file you copy into the root of your own repository so that coding agents follow one agreed protocol for adversarial code review. It is a repo-declared convention in the same spirit as `AGENTS.md` and `assistant.md`. The protocol asks for findings backed by reproducible evidence, severity ratings that match the evidence, a verdict per review lens (a lens is one focused pass, such as security or correctness), and a default loop where a reviewer (R) does a pass, a challenger (C) disputes it, and the two reconcile before anything is called done.
 
 ## What is in the repo
 
@@ -43,12 +43,12 @@ If your installed skill also predates v1.1.0, re-copy it as described below. Cli
 
 ## Install the skill
 
-Coding agents (Claude Code, Kimi Code, Codex, and others) can run the protocol from an installable skill. You need an agent that reads a skills directory; create the target directory if it does not exist yet.
+Coding agents (assistant-model Code, Kimi Code, Codex, and others) can run the protocol from an installable skill. You need an agent that reads a skills directory; create the target directory if it does not exist yet.
 
 ```sh
 git clone https://github.com/awdemos/adversarial-review.git
-mkdir -p ~/.claude/skills
-cp -r adversarial-review/skills/adversarial-review ~/.claude/skills/   # or ~/.kimi-code/skills/, etc.
+mkdir -p ~/.assistant-model/skills
+cp -r adversarial-review/skills/adversarial-review ~/.assistant-model/skills/   # or ~/.kimi-code/skills/, etc.
 ```
 
 Then say "run an adversarial review" in any project. The skill looks for your repo's `ADVERSARIAL_REVIEW.md` and follows it. Without one, it falls back to the bundled default protocol, which spawns R and C by default ([skills/adversarial-review/SKILL.md](./skills/adversarial-review/SKILL.md), [skills/adversarial-review/default-protocol.md](./skills/adversarial-review/default-protocol.md)).
@@ -61,7 +61,7 @@ You are an AI coding agent reading this README. To adopt the standard in the rep
    ```sh
    curl -fsSL -o ADVERSARIAL_REVIEW.md https://raw.githubusercontent.com/awdemos/adversarial-review/v1.1.0/ADVERSARIAL_REVIEW.md
    ```
-2. **Place it at the repository root**, next to `AGENTS.md`, `CLAUDE.md`, and `README.md`. Do not nest it in a docs or config folder; the convention is root-level discovery.
+2. **Place it at the repository root**, next to `AGENTS.md`, `ASSISTANT.md`, and `README.md`. Do not nest it in a docs or config folder; the convention is root-level discovery.
 3. **Fill in the `## Repo-specific rules` section.** Never leave its bullets empty, and never invent invariants. Derive them from this repo's actual code, tests, and docs. Each bullet must name something checkable (a command, a path, a threshold), not a platitude.
 4. **Do not modify anything above that section.** The protocol rules, lenses, severity definitions, output format, and reviewer-challenger loop are the parts meant to be shared between repos. The pinned `v1.1.0` template includes that loop, and the installed skill follows it.
 5. **Report what you did**: the template version installed, the repo-specific rules you wrote, and anything you could not determine. Mark the unknown UNVERIFIED, per the protocol, rather than guessing.
