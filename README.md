@@ -1,5 +1,12 @@
 # adversarial-review.com
 
+<!-- product-intro-video -->
+<a href="https://github.com/awdemos/adversarial-review/releases/download/intro-video/awdemos-adversarial-review-intro.mp4"><img src="https://github.com/awdemos/adversarial-review/releases/download/intro-video/awdemos-adversarial-review-preview.gif" alt="Adversarial Review intro video preview (click for full video with sound)" width="100%"></a>
+
+<p align="center"><a href="https://github.com/awdemos/adversarial-review/releases/download/intro-video/awdemos-adversarial-review-intro.mp4">Watch or download the intro video with sound (MP4)</a> | <a href="https://github.com/awdemos/adversarial-review/releases/download/intro-video/awdemos-adversarial-review-poster.jpg">Poster image</a></p>
+<!-- /product-intro-video -->
+
+
 This repo holds `ADVERSARIAL_REVIEW.md`, a file you copy into the root of your own repository so that coding agents follow one agreed protocol for adversarial code review. It is a repo-declared convention in the same spirit as `AGENTS.md` and `CLAUDE.md`. The protocol asks for findings backed by reproducible evidence, severity ratings that match the evidence, a verdict per review lens (a lens is one focused pass, such as security or correctness), and a default loop where a reviewer (R) does a pass, a challenger (C) disputes it, and the two reconcile before anything is called done.
 
 ## What is in the repo
